@@ -25,8 +25,8 @@ BLOCK_PATTERNS = [
 IDENTITY_OK = re.compile(r"我是\s*朱宝")
 IDENTITY_BAD = re.compile(r"我是\s*作者|<你的名字>|作者：|作者:")
 
-# 文末引导语：必须含「朱宝的AI进阶之路」或「关注我·一起进步」之一
-FOOTER_OK = re.compile(r"朱宝的AI进阶之路|关注我\s*[·•]\s*一起进步")
+# 文末引导语：必须含「朱宝的进阶之路」或「关注我·一起进步」之一
+FOOTER_OK = re.compile(r"朱宝的进阶之路|关注我\s*[·•]\s*一起进步")
 
 # 时政硬红线词（命中即拦，人工还要再扫一遍语境）
 POLITICAL = re.compile(
@@ -73,7 +73,7 @@ def main():
 
     # 5 文末落款
     if not FOOTER_OK.search(html):
-        problems.append("[文末落款] 没找到「朱宝的AI进阶之路」或「关注我·一起进步」")
+        problems.append("[文末落款] 没找到「朱宝的进阶之路」或「关注我·一起进步」")
 
     # 6 字数（中文字符数）
     cn = len(re.findall(r"[\u4e00-\u9fff]", text))
