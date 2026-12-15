@@ -1,0 +1,15 @@
+{
+  "slug": "yuangui-wechat",
+  "name": "圆圭 · 公众号自动更新",
+  "version": "1.2.1",
+  "installedAt": 1794816829739,
+  "source": "skillhub",
+  "namespace": "user_7fae6c0c",
+  "canonicalName": "@user_7fae6c0c/yuangui-wechat",
+  "iconSource": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/718665/8d772796e2ef431495cb129448657cef.jpg",
+  "labels": {
+    "requires_api_key": "true"
+  },
+  "iconLocalPath": "E:\\C\\Users\\Administrator\\.workbuddy\\skills\\yuangui-wechat__skillhub\\_icon.jpg",
+  "iconDownloadedFrom": "https://skillhub-1388575217.cos.accelerate.myqcloud.com/skill-icons/uploads/718665/8d772796e2ef431495cb129448657cef.jpg"
+}

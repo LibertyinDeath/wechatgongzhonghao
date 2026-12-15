@@ -1,0 +1,4 @@
+# 圆圭 · 公众号自动更新 —— Python 依赖
+# 安装：python -m pip install -r requirements.txt
+# 脚本仅需 Pillow；其余全部为标准库（urllib/json/glob/zipfile 等）
+Pillow>=10.0.0

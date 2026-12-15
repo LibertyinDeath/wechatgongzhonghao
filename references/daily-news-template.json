@@ -1,0 +1,200 @@
+[
+  {
+    "topic": "GEMINI-4-CARBON",
+    "title": [
+      "Google 把最强模型",
+      "摆上了货架"
+    ],
+    "sub": [
+      "Carbon 正式开放给开发者与企业，",
+      "11 月 30 日价格翻一倍。"
+    ],
+    "main_label": "今日发布",
+    "main_big": "No.1",
+    "main_title": "Gemini 4 Carbon",
+    "main_desc": [
+      "CursorBench 4.0 排名第一，",
+      "单任务成本不到次优模型一半。"
+    ],
+    "s1_label": "定价窗口",
+    "s1_big": "$2→$4",
+    "s1_desc": "每百万输入 token，11/30 起",
+    "s2_label": "模型分工",
+    "s2_big": "双线",
+    "s2_desc": "难题用 Carbon，日常用 Argon",
+    "tags": [
+      "旗舰模型",
+      "智能体",
+      "成本"
+    ],
+    "quote": [
+      "模型越来越强，",
+      "先比的是每件事花多少钱。"
+    ]
+  },
+  {
+    "topic": "ANTHROPIC-IPO",
+    "title": [
+      "写模型的人",
+      "要去敲钟了"
+    ],
+    "sub": [
+      "Anthropic 启动 IPO 路演，",
+      "拟定价 70–78 美元一股。"
+    ],
+    "main_label": "今日资本",
+    "main_big": "$70–78",
+    "main_title": "Anthropic 提交上市",
+    "main_desc": [
+      "拟在纳斯达克挂牌，",
+      "代码「ANT」。"
+    ],
+    "s1_label": "控制权",
+    "s1_big": "51.1%",
+    "s1_desc": "七位创始人仍握多数投票权",
+    "s2_label": "创始人身家",
+    "s2_big": "$250M",
+    "s2_desc": "每人拟出售约 2.5 亿美元股票",
+    "tags": [
+      "IPO",
+      "资本",
+      "治理"
+    ],
+    "quote": [
+      "钱从公开市场来，",
+      "决定权还留在创始人手里。"
+    ]
+  },
+  {
+    "topic": "BUSINESS-HUB",
+    "title": [
+      "ChatGPT 里",
+      "开始长出公司"
+    ],
+    "sub": [
+      "企业可认领自己的主页，",
+      "符合条件者能挂一个专属 Agent。"
+    ],
+    "main_label": "今日产品",
+    "main_big": "Beta",
+    "main_title": "Businesses in ChatGPT",
+    "main_desc": [
+      "企业主页 + 聚合洞察 + 专属 Agent，",
+      "美国电商与在线服务先行。"
+    ],
+    "s1_label": "入口",
+    "s1_big": "对话内",
+    "s1_desc": "用户聊着天就能碰到企业",
+    "s2_label": "首批对象",
+    "s2_big": "美国",
+    "s2_desc": "电商与在线服务先开",
+    "tags": [
+      "企业主页",
+      "Agent",
+      "流量入口"
+    ],
+    "quote": [
+      "三家都在抢的，",
+      "是你一天盯得最久的那块屏。"
+    ]
+  },
+  {
+    "topic": "GEMINI-ROBOTICS-2.5",
+    "title": [
+      "机器人进车间",
+      "差最后 4 分"
+    ],
+    "sub": [
+      "DeepMind 新模型在奔驰产线，",
+      "零件配套任务做到 96% 成功率。"
+    ],
+    "main_label": "今日产线",
+    "main_big": "96%",
+    "main_title": "Gemini Robotics 2.5",
+    "main_desc": [
+      "视觉-语言-动作模型，",
+      "奔驰工厂概念验证。"
+    ],
+    "s1_label": "还差",
+    "s1_big": "4 分",
+    "s1_desc": "从 96% 到产线可用是陡坡",
+    "s2_label": "定位",
+    "s2_big": "VLA",
+    "s2_desc": "一个模型看、想、动手",
+    "tags": [
+      "具身智能",
+      "制造",
+      "落地"
+    ],
+    "quote": [
+      "Demo 到量产之间，",
+      "隔着最难的 4 个百分点。"
+    ]
+  },
+  {
+    "topic": "H3-IMAGE",
+    "title": [
+      "4K 一张图",
+      "不到 10 秒"
+    ],
+    "sub": [
+      "MiniMax 开源 H3-Image，",
+      "图像生成与编辑权重一起放出来。"
+    ],
+    "main_label": "今日开源",
+    "main_big": "<10s",
+    "main_title": "MiniMax H3-Image",
+    "main_desc": [
+      "基于 H3，可生成与编辑 4K 图像，",
+      "权重开放。"
+    ],
+    "s1_label": "速度",
+    "s1_big": "4K",
+    "s1_desc": "单张出图控制在十秒内",
+    "s2_label": "开放",
+    "s2_big": "权重",
+    "s2_desc": "生成与编辑同一套模型",
+    "tags": [
+      "开源",
+      "图像",
+      "速度"
+    ],
+    "quote": [
+      "开源追的不是跑分，",
+      "是谁能先把它用起来。"
+    ]
+  },
+  {
+    "topic": "ALPHAPROOF-CODE",
+    "title": [
+      "AI 用四周",
+      "证了一道密码题"
+    ],
+    "sub": [
+      "DeepMind 让模型做形式化证明，",
+      "覆盖 Signal 协议的部分关键保证。"
+    ],
+    "main_label": "今日研究",
+    "main_big": "4 周",
+    "main_title": "AlphaProof Code",
+    "main_desc": [
+      "数学证明 Signal 协议部分密码学保证，",
+      "未覆盖整个应用。"
+    ],
+    "s1_label": "边界",
+    "s1_big": "部分",
+    "s1_desc": "不是「整个 App 都被证明」",
+    "s2_label": "方法",
+    "s2_big": "形式化",
+    "s2_desc": "用数学而不是测试去确认",
+    "tags": [
+      "AI 研究",
+      "安全",
+      "形式化"
+    ],
+    "quote": [
+      "AI 会做题不稀奇，",
+      "会写证明才刚开始。"
+    ]
+  }
+]

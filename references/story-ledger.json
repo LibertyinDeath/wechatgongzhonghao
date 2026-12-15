@@ -1,0 +1,45 @@
+{
+  "note": "长篇历史贴图选题台账（2026-11-14 建）。used 里每项含 title/date/media_id，自动化每天选题前先读它跳过已用。",
+  "used": [
+    {
+      "title": "烛影斧声",
+      "subtitle": "宋太祖暴毙之谜",
+      "date": "2026-11-14",
+      "spec": "references/story-烛影斧声.json"
+    },
+    {
+      "title": "田单火牛阵",
+      "subtitle": "即墨孤城的绝地翻盘",
+      "date": "2026-11-15",
+      "spec": "references/story-田单火牛阵.json",
+      "note": "图片已生成，推送因 40164 IP 白名单失败，media_id 待补"
+    },
+    {
+      "title": "玄武门之变",
+      "subtitle": "兄弟阋墙的那个清晨",
+      "date": "2026-11-15",
+      "spec": "references/story-玄武门之变.json",
+      "note": "图片已生成，推送因 40164 IP 白名单失败，media_id 待补"
+    },
+    {
+      "title": "画皮",
+      "subtitle": "美人皮下是什么",
+      "date": "2026-11-15",
+      "spec": "references/story-画皮.json",
+      "note": "图片已生成，推送因 40164 IP 白名单失败，media_id 待补"
+    }
+  ],
+  "candidates": [
+    {"title": "退避三舍", "subtitle": "流亡十九年的逆袭", "type": "史事逆袭"},
+    {"title": "促织", "subtitle": "一只蟋蟀逼出的人间", "type": "聊斋志怪"},
+    {"title": "烛影斧声·金匮之盟", "subtitle": "金匮之盟是护身符还是伪证", "type": "宫闱悬案"},
+    {"title": "靖康之变·城下之盟", "subtitle": "两个皇帝的末路", "type": "王朝转折"},
+    {"title": "土木堡之变", "subtitle": "皇帝亲征变成俘虏", "type": "王朝转折"},
+    {"title": "夺门之变", "subtitle": "被囚七年的太上皇复辟", "type": "宫闱悬案"},
+    {"title": "嵇康之死", "subtitle": "广陵散成绝响的那天", "type": "名士之死"},
+    {"title": "荆轲刺秦", "subtitle": "图穷匕见的最后一秒", "type": "刺客传奇"},
+    {"title": "垓下之围", "subtitle": "霸王最后的夜里", "type": "英雄末路"},
+    {"title": "白马之祸", "subtitle": "三十位朝臣被扔进黄河", "type": "王朝末世"},
+    {"title": "蒲寿庚", "subtitle": "屠皇族者的百年报应", "type": "报应局"}
+  ]
+}
