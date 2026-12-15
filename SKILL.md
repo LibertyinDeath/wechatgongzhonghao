@@ -1,7 +1,7 @@
 ---
 name: wechat-auto-publish
 slug: yuangui-wechat
-version: 1.2.2
+version: 1.2.3
 displayName: 圆圭 · 公众号自动更新
 summary: 公众号图文+贴图日报自动化｜选题、起标题、套圆圭绿版式、生成封面、推草稿箱全链路
 description: 公众号内容自动化生产与推送。一次跑完选题取材、起标题、写正文、套圆圭绿版式、生成封面、推送草稿箱全链路；另含《AI日报》竖版贴图生产链路。全部内容只进草稿箱，发布按钮永远由人工在后台点击。当用户要求发公众号、更新公众号、公众号产文、推送草稿箱、每日两篇公众号文章、AI日报贴图、把这段话做成贴图时使用。
@@ -11,7 +11,7 @@ license: MIT
 
 # 圆圭 · 公众号自动更新
 
-两个产出：**每天两篇图文**（A 篇工具/趋势主题、B 篇书库整理）和**一条 6 张竖版《AI日报》贴图**。全部只进草稿箱。
+两个产出：**每天两篇图文**（A 篇「今日商业观察」＝商业新闻解读 → 服务号；B 篇书库故事 → 订阅号）和**一条 6 张竖版《AI日报》贴图**。全部只进草稿箱。
 
 > 🔴 本版（1.2.0，2026-12-15）在原 1.1.0 基础上按「多讲故事」定调升级。核心变化：故事驱动写法、故事库接入与轮转节奏、时政风险书仅人工。改动依据见 `.workbuddy/memory/2026-12-15.md`。
 
@@ -31,7 +31,7 @@ license: MIT
 | 栏目 | 承载产出 | 给谁看、帮什么 | 写法硬要求 |
 |---|---|---|---|
 | 知识栏目 | B 篇（订阅号「朱宝为学日益」·书库整理） | 想学成事方法的人，拿去自己用 | 书本道理**不许照搬**，写成「我碰到过 → 我这么做 → 你也能这么用」；每条理论后面必须跟一个朱宝自己的真实案例 |
-| 资讯栏目 | A 篇（服务号「圆圭咨询」·AI/WorkBuddy） | 想用新工具提效、想跟上趋势的人 | **别只编译新闻**，每条动态都要答一句「这对你做生意 / 挣钱意味着啥」 |
+| 商业观察栏目 | A 篇（服务号「圆圭咨询」·今日商业观察） | 做生意、关心钱往哪走的人 | 每天 1 条近 1-3 天的真实商业新闻 + 朱宝解读：**固定四段**（事儿 → 为什么发生 → 跟你生意有什么关系 3 条 → 金句收尾）；1200-1800 字；必须写一句消息来源 |
 | 快讯栏目 | AI 日报贴图（服务号「圆圭咨询」） | 想快速扫一眼当天动态的人 | 保持资讯定位没问题，但**署名必须是朱宝**，栏目名不许冒充作者 |
 
 🔴 **多讲故事（2026-12-15 用户定调）**：用户原话「只有故事是最打动人的，所以以后我们要多讲故事」。**故事是文章主体，不是理论的佐料**——一篇 B 篇讲 2-3 个有血有肉的故事，理论只在结尾点睛。素材主库之外另建故事库 `C:/Users/Administrator/Books/story/`（王德峰哲学课、阿星讲国学、激荡与寻找），轮转节奏调成故事占一半；《激荡与寻找》因时政风险只作人工素材、不自动轮转（见铁律 6）。
@@ -63,7 +63,8 @@ license: MIT
 ## 三、工作流（每篇文章走一遍）
 
 ### Step 1 · 取材选题
-- **A 篇**：联网搜当日工具/AI 智能体动态、功能实操、案例，或从实操里挑一个「读者当天就能用」的技巧。旧闻不发。取材后按〇节资讯栏目要求，想清楚「这事对做生意/挣钱意味着啥」。
+- **A 篇（今日商业观察 · 服务号）**：联网搜最近 1-3 天的**商业新闻**（公司/品牌动作、行业与平台规则、跟生意相关的政策与数据），选一条事实清楚、最有解读空间的。旧闻不发。取材三问：谁、发生了什么、数字是多少。**时政红线不碰**（领导人/党政/政治制度/外交军事不写；「时政」只按「时事政策风向、讲对生意的影响」来）。
+- **🔴 A 篇固定四段式（2026-12-15 用户定）**：① 事儿（60-100 字说清谁、何时、干了什么、关键数字）② 为什么发生（2-3 句背景）③ 跟你有什么关系（3 条：机会 / 坑 / 马上能做的动作，配朱宝自己或客户一个真实案例）④ 金句收尾。文末注一句「消息来源：XX 报道」（新闻允许、也必须给出来源）。
 - **B 篇**：跑 `C:/Users/Administrator/.workbuddy/binaries/python/versions/3.13.12/python.exe C:/Users/Administrator/.workbuddy/skills/yuangui-wechat__skillhub/scripts/extract_epub.py --next` 取当天素材（自动轮转、台账防重复）。书库两块：主库 `C:/Users/Administrator/Books/`（原 8 本营销/心性书，索引 0-7 不变）、故事库 `C:/Users/Administrator/Books/story/`（新 3 本，索引 8-10，其中《激荡与寻找》索引 9 仅人工、不自动轮转）。轮转节奏已改成每 4 篇 2 篇故事 + 1 营销 + 1 心性（用户「多讲故事」定调）。**取到的原文只是输入素材，要从中提炼出故事**（谁、遇到什么、怎么转折、什么结果）：读懂后必须内化，用朱宝第一视角、自己的话重写；严禁照抄原句/原条目/原数字/原比喻，严禁出现「原文/摘自/某书某课讲到」来源交代，严禁搬用不属于作者的作品和案例（见铁律 3、5）。若书库为空或脚本报「书库为空」，**本篇跳过并在回报里说明**，不编造原文、不用样稿正文顶替；A 篇和贴图照常。
 - 选题标准：读者利益前置——学到一个方法、看懂一个趋势、避开一个坑。
 
@@ -75,7 +76,7 @@ license: MIT
 - 标题 ≤64 字节（约 21 汉字），15-30 字最佳；标题抛的钩，正文第一段必须接住。同时写 digest（≤54 字符，利益点前置）。
 
 ### Step 3 · 写正文
-- **1800-2500 字**（中文字数达标，不够就补自己的案例展开，不许灌水凑字），3-5 个 PART，每节一个小论点，至少 1 个自己或客户的真实案例、1-2 个金句卡。
+- **字数**：B 篇 1800-2500 字；A 篇「今日商业观察」1200-1800 字（中文字数达标，不够就补自己的案例展开，不许灌水凑字）。B 篇 3-5 个 PART；A 篇按四段式写。至少 1 个自己或客户的真实案例、1-2 个金句卡。
 - **开头三段式**：绿框横幅内古文大标题（带出处）→ 身份条 → 亮出观点。
 - **🔴 身份条固定写法（写死，不许占位）**：正文身份条一律写「**我是朱宝，做了 8 年营销，只专注做一件事：帮你把自己卖出去**」。禁止出现「我是作者」「作者的XX之路」「作者：」「<你的名字>」等占位或泛称——33 篇里「我是作者」直接发出去是最丢分的硬伤。「8 年」是用户给定实数，不得改。
 - **🔴 故事驱动结构（2026-12-15 定，优先于旧的「理论罗列」）**：一篇 2-3 个具体故事，每个故事按「有人物有处境 → 出事有转折 → 结果 → 我怎么看 → 你可以怎么做」写，5-8 句讲完一个；理论只在故事收尾点一句，不单列成条目。开头直接进入第一个故事（身份条之后就是故事），不先铺理论。开头三句内必须出现「我」，且是具体场景，不是口号。见铁律 5、6。
@@ -94,7 +95,8 @@ license: MIT
 写完 HTML、推草稿之前，**必须**跑一遍机检脚本：
 
 ```bash
-C:/Users/Administrator/.workbuddy/binaries/python/versions/3.13.12/python.exe C:/Users/Administrator/.workbuddy/skills/yuangui-wechat__skillhub/scripts/preflight_check.py --html C:/Users/Administrator/AppData/Local/Temp/article_a.html
+C:/Users/Administrator/.workbuddy/binaries/python/versions/3.13.12/python.exe C:/Users/Administrator/.workbuddy/skills/yuangui-wechat__skillhub/scripts/preflight_check.py --html C:/Users/Administrator/AppData/Local/Temp/article_a.html --account service --min-words 1200
+# B 篇：同一条命令，html 换成 article_b.html，参数换成 --account sub
 ```
 
 脚本逐项检查（退出码非 0 就是没过，禁止推送）：
@@ -102,7 +104,7 @@ C:/Users/Administrator/.workbuddy/binaries/python/versions/3.13.12/python.exe C:
 2. 来源交代：「原文摘抄 / 照抄给你 / 摘自 / 据《 / 编译自 / 素材整理自 / 下面这段话」——命中即拦。
 3. 身份条：必须含「我是朱宝，做了 8 年营销」，否则拦。
 4. 文末落款：必须是朱宝署名 + 「朱宝的AI进阶之路」，含其他落款或重复句即拦。
-5. 字数：中文字符数 ≥1800，不足即拦。
+5. 字数：中文字符数 ≥1800（A 篇商业观察用 `--min-words 1200`，≥1200），不足即拦。
 6. 配图：正文 `<img` ≥2 张，不足即拦。
 
 脚本只是第一道网，**脚本过了还要人眼扫一遍**时政词（铁律 2）——领导人姓名、党政机构、主权外交一条都不留。
@@ -110,7 +112,7 @@ C:/Users/Administrator/.workbuddy/binaries/python/versions/3.13.12/python.exe C:
 ### Step 5 · 封面与推送
 ```bash
 # 封面（900×383，主题池每天自动轮换，A/B 分族不撞款；不要传 --theme，让它按日期换）
-C:/Users/Administrator/.workbuddy/binaries/python/versions/3.13.12/python.exe C:/Users/Administrator/.workbuddy/skills/yuangui-wechat__skillhub/scripts/make_cover.py --style workbuddy --line1 "主标题行≤10字" --line2 "副标题行" --out C:/Users/Administrator/AppData/Local/Temp/cover_a.png
+C:/Users/Administrator/.workbuddy/binaries/python/versions/3.13.12/python.exe C:/Users/Administrator/.workbuddy/skills/yuangui-wechat__skillhub/scripts/make_cover.py --style workbuddy --line1 "主标题行≤10字" --line2 "副标题行" --label "今日商业观察" --badge "商业观察" --out C:/Users/Administrator/AppData/Local/Temp/cover_a.png
 C:/Users/Administrator/.workbuddy/binaries/python/versions/3.13.12/python.exe C:/Users/Administrator/.workbuddy/skills/yuangui-wechat__skillhub/scripts/make_cover.py --style book       --line1 "主标题行≤10字" --line2 "副标题行" --out C:/Users/Administrator/AppData/Local/Temp/cover_b.png
 
 # 推草稿箱（A 篇服务号必须显式 --env 服务号文件，B 篇订阅号用默认）

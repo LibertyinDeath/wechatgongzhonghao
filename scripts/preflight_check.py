@@ -46,6 +46,8 @@ def main():
     ap.add_argument("--html", required=True)
     ap.add_argument("--account", choices=["sub", "service"], default="",
                     help="sub=订阅号朱宝为学日益，service=服务号圆圭咨询；传了就校验文末引导语的号名")
+    ap.add_argument("--min-words", type=int, default=1800,
+                    help="中文字数下限（默认 1800；服务号商业观察短评可传 1200）")
     args = ap.parse_args()
 
     try:
@@ -75,8 +77,8 @@ def main():
 
     # 6 字数（中文字符数）
     cn = len(re.findall(r"[\u4e00-\u9fff]", text))
-    if cn < 1800:
-        problems.append(f"[字数] 中文字符数 {cn}，不足 1800，需补自己的案例展开")
+    if cn < args.min_words:
+        problems.append(f"[字数] 中文字符数 {cn}，不足 {args.min_words}，需补自己的案例展开")
 
     # 7 引导关注语的号名（按号校验，只校验中文号名）
     if args.account:
