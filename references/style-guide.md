@@ -45,12 +45,12 @@
 <section style="background:linear-gradient(135deg,#006669,#0BA598);border-radius:16px;padding:24px 22px;margin:30px 0;text-align:center;">
   <p style="color:rgba(255,255,255,0.75);font-size:11px;letter-spacing:4px;margin:0 0 12px;">ZHU BAO · WEI XUE RI YI</p>
   <p style="color:#ffffff;font-size:18px;font-weight:bold;margin:0 0 10px;">点击上方蓝字「朱宝为学日益」关注</p>
-  <p style="color:rgba(255,255,255,0.9);font-size:13px;line-height:1.8;margin:0 0 16px;">每天两篇：WorkBuddy 实战拆解 + 真正有用的成事心法</p>
+  <p style="color:rgba(255,255,255,0.9);font-size:13px;line-height:1.8;margin:0 0 16px;">每天一篇：把书里的道理，讲成你能用的故事</p>
   <p style="margin:0;"><span style="background:rgba(255,255,255,0.22);padding:4px 16px;border-radius:20px;font-size:12px;color:#fff;">关注我·一起进步</span></p>
 </section>
 ```
 
-服务号版（A 篇）：只把上面两行换成 `YUAN GUI · ZI XUN` 和 `点击上方蓝字「圆圭咨询」关注`，其余样式与文案不变。
+服务号版（A 篇）：英文行换 `YUAN GUI · ZI XUN`，关注语换 `点击上方蓝字「圆圭咨询」关注`，中间说明行按服务号栏目文案自己写（如 `每天两篇：商业新闻解读 + AI 日报`），其余样式不变。
 
 也可以升级为「扫码关注框」（图片先传素材库换成 mmbiz 直链）。
 
@@ -87,7 +87,7 @@
 ## 二、文末固定模块（必带，转化钩子）
 
 **固定文案（2026-12-15 统一，不得改动）**：
-- 栏目名（头部徽章）：`圆圭Ai落地`（原「圭上谈 AI」已废止）
+- 头部徽章（栏目名）：写当日推送的号名——订阅号 `朱宝为学日益`、服务号 `圆圭咨询`（原「圆圭Ai落地」「圭上谈 AI」均已废止，禁止出现）
 - 文末署名一律「**朱宝**」，固定引导语「**朱宝的AI进阶之路·关注一起进步**」（也可用环境变量 `YUANGUI_FOOTER` 自定义为「关注我·一起进步」）
 - 🔴 **禁止再用「海外 AI 前沿编译」「遇见宝总，遇见财富」「作者的AI进阶之路」等任何其他落款**——33 篇里三套落款并存，读者认不出是谁。AI 日报贴图可保留栏目名，但署名仍是朱宝。同一句引导语文末不许重复两遍。
 

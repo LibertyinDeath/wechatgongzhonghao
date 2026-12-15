@@ -97,6 +97,12 @@ def main():
     for m in POLITICAL.finditer(text):
         problems.append(f"[时政红线] 命中「{m.group()}」——时政内容一条都不放，人工再核语境")
 
+    # 10 标点卫生：正文（去标签后）不得出现半角问号 / ASCII 直引号
+    if "?" in text:
+        problems.append("[标点] 正文出现半角问号 ?——分隔符请用中点「·」，中文问句请用全角「？」")
+    if '"' in text:
+        problems.append('[标点] 正文出现 ASCII 直引号 "，请改成中文弯引号“”')
+
     # 落款重复检测
     if len(FOOTER_OK.findall(html)) > 2:
         problems.append("[文末重复] 引导语重复出现超过 2 次，删掉重复的")
