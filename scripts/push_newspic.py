@@ -8,8 +8,8 @@
 
 用法:
   python3 push_newspic.py --env ~/.workbuddy/wechat-oa.env \
-      --images "/path/to/圆圭Ai日报-*/圆圭Ai日报-*.png" \
-      --title "圆圭Ai日报 · 2026.11.13" --content "今日 6 条海外 AI 动态"
+      --images "/path/to/圆圭今日商业观察-*/圆圭今日商业观察-*.png" \
+      --title "今日商业观察 · 2026.12.15" --content "今日 6 条商业观察（公开报道整理）。"
 --images 支持 glob 或多个路径；首图即封面，最多 20 张。
 凭据文件格式（export KEY="VALUE"）：WECHAT_APPID / WECHAT_SECRET。
 """

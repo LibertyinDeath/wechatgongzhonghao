@@ -1,17 +1,17 @@
 ---
 name: wechat-auto-publish
 slug: yuangui-wechat
-version: 1.2.4
+version: 1.2.5
 displayName: 圆圭 · 公众号自动更新
-summary: 公众号图文+贴图日报自动化｜选题、起标题、套圆圭绿版式、生成封面、推草稿箱全链路
-description: 公众号内容自动化生产与推送。一次跑完选题取材、起标题、写正文、套圆圭绿版式、生成封面、推送草稿箱全链路；另含《AI日报》竖版贴图生产链路。全部内容只进草稿箱，发布按钮永远由人工在后台点击。当用户要求发公众号、更新公众号、公众号产文、推送草稿箱、每日两篇公众号文章、AI日报贴图、把这段话做成贴图时使用。
+summary: 公众号自动化｜订阅号图文（书库故事）+ 服务号今日商业观察贴图：选题、起标题、套圆圭绿版式、生成封面、推草稿箱全链路
+description: 公众号内容自动化生产与推送。订阅号每天 1 篇图文（书库故事：选题→起标题→写正文→套圆圭绿版式→封面→推草稿箱）；服务号每天 1 组 6 张《今日商业观察》竖版贴图。文章只发订阅号，服务号只发贴图。全部内容只进草稿箱，发布按钮永远由人工在后台点击。当用户要求发公众号、更新公众号、公众号产文、推送草稿箱、每日一篇公众号文章、今日商业观察贴图、把这段话做成贴图时使用。
 tags: [公众号, 内容生产, 自动化, 排版, 贴图]
 license: MIT
 ---
 
 # 圆圭 · 公众号自动更新
 
-两个产出：**每天两篇图文**（A 篇「今日商业观察」＝商业新闻解读 → 服务号；B 篇书库故事 → 订阅号）和**一条 6 张竖版《AI日报》贴图**。全部只进草稿箱。
+两个产出：**订阅号每天 1 篇图文**（B 篇·书库故事）和**服务号每天 1 组 6 张竖版《今日商业观察》贴图**。**文章只在订阅号，服务号只发贴图**。全部只进草稿箱。
 
 > 🔴 本版（1.2.0，2026-12-15）在原 1.1.0 基础上按「多讲故事」定调升级。核心变化：故事驱动写法、故事库接入与轮转节奏、时政风险书仅人工。改动依据见 `.workbuddy/memory/2026-12-15.md`。
 
@@ -19,20 +19,19 @@ license: MIT
 
 **主线人群**：想靠自己把事做成、还想一直往前走的人——创业者、想赚钱的人、想学习成长的人，都算。
 
-**我们给什么**：每天两样东西——① 能马上用的挣钱 / 做事知识；② 当天值得知道的新工具、新资讯。帮他们成长。
+**我们给什么**：每天两样东西——① 能马上用的挣钱 / 做事知识（订阅号文章）；② 当天值得知道的商业新闻与新资讯（服务号「今日商业观察」贴图）。帮他们成长。
 
 **对外的关注理由（大白话，别喊「帮你成长」这种空话）**：
 - 想学点真能用的挣钱本事，来这儿，我讲我自己趟过的。
 - 想第一时间知道哪个新工具能帮你省事，来这儿，我每天挑好告诉你。
 - 你不用懂行，我看完帮你翻译成能动手的话。
 
-**三块产出 = 三个栏目，各有分工，别互相稀释**：
+**两块产出 = 两个栏目，各有分工，别互相稀释**：
 
 | 栏目 | 承载产出 | 给谁看、帮什么 | 写法硬要求 |
 |---|---|---|---|
-| 知识栏目 | B 篇（订阅号「朱宝为学日益」·书库整理） | 想学成事方法的人，拿去自己用 | 书本道理**不许照搬**，写成「我碰到过 → 我这么做 → 你也能这么用」；每条理论后面必须跟一个朱宝自己的真实案例 |
-| 商业观察栏目 | A 篇（服务号「圆圭咨询」·今日商业观察） | 做生意、关心钱往哪走的人 | 每天 1 条近 1-3 天的真实商业新闻 + 朱宝解读：**固定四段**（事儿 → 为什么发生 → 跟你生意有什么关系 3 条 → 金句收尾）；1200-1800 字；必须写一句消息来源 |
-| 快讯栏目 | AI 日报贴图（服务号「圆圭咨询」） | 想快速扫一眼当天动态的人 | 保持资讯定位没问题，但**署名必须是朱宝**，栏目名不许冒充作者 |
+| 知识栏目 | B 篇（订阅号「朱宝为学日益」·文章） | 想学成事方法的人，拿去自己用 | 书本道理**不许照搬**，写成「我碰到过 → 我这么做 → 你也能这么用」；每条理论后面必须跟一个朱宝自己的真实案例 |
+| 商业观察栏目 | 今日商业观察（服务号「圆圭咨询」·6 张竖版贴图 newspic） | 想扫一眼当天商业新闻、看懂对生意意味着啥的人 | 每天 6 条近 1-3 天真实商业新闻；每条：标题 / 一句事实 / 主数字 / 两条要点 / 一句金句；事实要有时间、数字、公司名；时政红线不碰；署名朱宝 |
 
 🔴 **多讲故事（2026-12-15 用户定调）**：用户原话「只有故事是最打动人的，所以以后我们要多讲故事」。**故事是文章主体，不是理论的佐料**——一篇 B 篇讲 2-3 个有血有肉的故事，理论只在结尾点睛。素材主库之外另建故事库 `C:/Users/Administrator/Books/story/`（王德峰哲学课、阿星讲国学、激荡与寻找），轮转节奏调成故事占一半；《激荡与寻找》因时政风险只作人工素材、不自动轮转（见铁律 6）。
 
@@ -63,9 +62,9 @@ license: MIT
 ## 三、工作流（每篇文章走一遍）
 
 ### Step 1 · 取材选题
-- **A 篇（今日商业观察 · 服务号）**：联网搜最近 1-3 天的**商业新闻**（公司/品牌动作、行业与平台规则、跟生意相关的政策与数据），选一条事实清楚、最有解读空间的。旧闻不发。取材三问：谁、发生了什么、数字是多少。**时政红线不碰**（领导人/党政/政治制度/外交军事不写；「时政」只按「时事政策风向、讲对生意的影响」来）。
-- **🔴 A 篇固定四段式（2026-12-15 用户定）**：① 事儿（60-100 字说清谁、何时、干了什么、关键数字）② 为什么发生（2-3 句背景）③ 跟你有什么关系（3 条：机会 / 坑 / 马上能做的动作，配朱宝自己或客户一个真实案例）④ 金句收尾。文末注一句「消息来源：XX 报道」（新闻允许、也必须给出来源）。
-- **B 篇**：跑 `C:/Users/Administrator/.workbuddy/binaries/python/versions/3.13.12/python.exe C:/Users/Administrator/.workbuddy/skills/yuangui-wechat__skillhub/scripts/extract_epub.py --next` 取当天素材（自动轮转、台账防重复）。书库两块：主库 `C:/Users/Administrator/Books/`（原 8 本营销/心性书，索引 0-7 不变）、故事库 `C:/Users/Administrator/Books/story/`（新 3 本，索引 8-10，其中《激荡与寻找》索引 9 仅人工、不自动轮转）。轮转节奏已改成每 4 篇 2 篇故事 + 1 营销 + 1 心性（用户「多讲故事」定调）。**取到的原文只是输入素材，要从中提炼出故事**（谁、遇到什么、怎么转折、什么结果）：读懂后必须内化，用朱宝第一视角、自己的话重写；严禁照抄原句/原条目/原数字/原比喻，严禁出现「原文/摘自/某书某课讲到」来源交代，严禁搬用不属于作者的作品和案例（见铁律 3、5）。若书库为空或脚本报「书库为空」，**本篇跳过并在回报里说明**，不编造原文、不用样稿正文顶替；A 篇和贴图照常。
+- **今日商业观察贴图（服务号）**：联网搜最近 1-3 天的 **6 条**商业新闻（公司/品牌动作、行业与平台规则、跟生意相关的政策与数据），每条都要有具体时间、数字、公司名。旧闻不发。**时政红线不碰**（领导人/党政/政治制度/外交军事不写；「时政」只按「时事政策风向、讲对生意的影响」来）。
+- 贴图固定 6 张一套（见第四节）：每张一个话题，字段见 `references/daily-news-template.json`；一套打完只推服务号草稿箱。
+- **B 篇**：跑 `C:/Users/Administrator/.workbuddy/binaries/python/versions/3.13.12/python.exe C:/Users/Administrator/.workbuddy/skills/yuangui-wechat__skillhub/scripts/extract_epub.py --next` 取当天素材（自动轮转、台账防重复）。书库两块：主库 `C:/Users/Administrator/Books/`（原 8 本营销/心性书，索引 0-7 不变）、故事库 `C:/Users/Administrator/Books/story/`（新 3 本，索引 8-10，其中《激荡与寻找》索引 9 仅人工、不自动轮转）。轮转节奏已改成每 4 篇 2 篇故事 + 1 营销 + 1 心性（用户「多讲故事」定调）。**取到的原文只是输入素材，要从中提炼出故事**（谁、遇到什么、怎么转折、什么结果）：读懂后必须内化，用朱宝第一视角、自己的话重写；严禁照抄原句/原条目/原数字/原比喻，严禁出现「原文/摘自/某书某课讲到」来源交代，严禁搬用不属于作者的作品和案例（见铁律 3、5）。若书库为空或脚本报「书库为空」，**本篇跳过并在回报里说明**，不编造原文、不用样稿正文顶替；贴图照常。
 - 选题标准：读者利益前置——学到一个方法、看懂一个趋势、避开一个坑。
 
 ### Step 2 · 起标题
@@ -76,7 +75,7 @@ license: MIT
 - 标题 ≤64 字节（约 21 汉字），15-30 字最佳；标题抛的钩，正文第一段必须接住。同时写 digest（≤54 字符，利益点前置）。
 
 ### Step 3 · 写正文
-- **字数**：B 篇 1800-2500 字；A 篇「今日商业观察」1200-1800 字（中文字数达标，不够就补自己的案例展开，不许灌水凑字）。B 篇 3-5 个 PART；A 篇按四段式写。至少 1 个自己或客户的真实案例、1-2 个金句卡。
+- **字数**：B 篇 1800-2500 字（中文字数达标，不够就补自己的案例展开，不许灌水凑字）；3-5 个 PART；至少 1 个自己或客户的真实案例、1-2 个金句卡。**没有 A 篇文章了**——文章只发订阅号，服务号只做今日商业观察贴图。
 - **开头三段式**：绿框横幅内古文大标题（带出处）→ 身份条 → 亮出观点。
 - **🔴 身份条固定写法（写死，不许占位）**：正文身份条一律写「**我是朱宝，做了 8 年营销，只专注做一件事：帮你把自己卖出去**」。禁止出现「我是作者」「作者的XX之路」「作者：」「<你的名字>」等占位或泛称——33 篇里「我是作者」直接发出去是最丢分的硬伤。「8 年」是用户给定实数，不得改。
 - **🔴 故事驱动结构（2026-12-15 定，优先于旧的「理论罗列」）**：一篇 2-3 个具体故事，每个故事按「有人物有处境 → 出事有转折 → 结果 → 我怎么看 → 你可以怎么做」写，5-8 句讲完一个；理论只在故事收尾点一句，不单列成条目。开头直接进入第一个故事（身份条之后就是故事），不先铺理论。开头三句内必须出现「我」，且是具体场景，不是口号。见铁律 5、6。
@@ -95,8 +94,7 @@ license: MIT
 写完 HTML、推草稿之前，**必须**跑一遍机检脚本：
 
 ```bash
-C:/Users/Administrator/.workbuddy/binaries/python/versions/3.13.12/python.exe C:/Users/Administrator/.workbuddy/skills/yuangui-wechat__skillhub/scripts/preflight_check.py --html C:/Users/Administrator/AppData/Local/Temp/article_a.html --account service --min-words 1200
-# B 篇：同一条命令，html 换成 article_b.html，参数换成 --account sub
+C:/Users/Administrator/.workbuddy/binaries/python/versions/3.13.12/python.exe C:/Users/Administrator/.workbuddy/skills/yuangui-wechat__skillhub/scripts/preflight_check.py --html C:/Users/Administrator/AppData/Local/Temp/article_b.html --account sub
 ```
 
 脚本逐项检查（退出码非 0 就是没过，禁止推送）：
@@ -104,19 +102,17 @@ C:/Users/Administrator/.workbuddy/binaries/python/versions/3.13.12/python.exe C:
 2. 来源交代：「原文摘抄 / 照抄给你 / 摘自 / 据《 / 编译自 / 素材整理自 / 下面这段话」——命中即拦。
 3. 身份条：必须含「我是朱宝，做了 8 年营销」，否则拦。
 4. 文末落款：必须是朱宝署名 + 「朱宝的进阶之路」，含其他落款或重复句即拦。
-5. 字数：中文字符数 ≥1800（A 篇商业观察用 `--min-words 1200`，≥1200），不足即拦。
+5. 字数：中文字符数 ≥1800（只判断订阅号文章），不足即拦。
 6. 配图：正文 `<img` ≥2 张，不足即拦。
 
 脚本只是第一道网，**脚本过了还要人眼扫一遍**时政词（铁律 2）——领导人姓名、党政机构、主权外交一条都不留。
 
 ### Step 5 · 封面与推送
 ```bash
-# 封面（900×383，主题池每天自动轮换，A/B 分族不撞款；不要传 --theme，让它按日期换）
-C:/Users/Administrator/.workbuddy/binaries/python/versions/3.13.12/python.exe C:/Users/Administrator/.workbuddy/skills/yuangui-wechat__skillhub/scripts/make_cover.py --style workbuddy --line1 "主标题行≤10字" --line2 "副标题行" --label "今日商业观察" --badge "商业观察" --out C:/Users/Administrator/AppData/Local/Temp/cover_a.png
-C:/Users/Administrator/.workbuddy/binaries/python/versions/3.13.12/python.exe C:/Users/Administrator/.workbuddy/skills/yuangui-wechat__skillhub/scripts/make_cover.py --style book       --line1 "主标题行≤10字" --line2 "副标题行" --out C:/Users/Administrator/AppData/Local/Temp/cover_b.png
+# 封面（900×383，主题池每天自动轮换；不要传 --theme，让它按日期换）—— 只有订阅号文章需要封面
+C:/Users/Administrator/.workbuddy/binaries/python/versions/3.13.12/python.exe C:/Users/Administrator/.workbuddy/skills/yuangui-wechat__skillhub/scripts/make_cover.py --style book --line1 "主标题行≤10字" --line2 "副标题行" --out C:/Users/Administrator/AppData/Local/Temp/cover_b.png
 
-# 推草稿箱（A 篇服务号必须显式 --env 服务号文件，B 篇订阅号用默认）
-C:/Users/Administrator/.workbuddy/binaries/python/versions/3.13.12/python.exe C:/Users/Administrator/.workbuddy/skills/yuangui-wechat__skillhub/scripts/push_draft.py --env C:/Users/Administrator/.workbuddy/wechat-oa-service.env --title "标题" --digest "摘要" --html C:/Users/Administrator/AppData/Local/Temp/article_a.html --cover C:/Users/Administrator/AppData/Local/Temp/cover_a.png
+# 推草稿箱（文章只在订阅号；服务号只推今日商业观察贴图，见第四节）
 C:/Users/Administrator/.workbuddy/binaries/python/versions/3.13.12/python.exe C:/Users/Administrator/.workbuddy/skills/yuangui-wechat__skillhub/scripts/push_draft.py --env C:/Users/Administrator/.workbuddy/wechat-oa.env --title "标题" --digest "摘要" --html C:/Users/Administrator/AppData/Local/Temp/article_b.html --cover C:/Users/Administrator/AppData/Local/Temp/cover_b.png
 ```
 封面差异化（2026-12-15 升级为轮换版）：脚本内置多套主题池，按当天日期自动轮换选一套，同一篇型天天换样、不同篇型一眼可分。workbuddy 池偏冷现代、book 池偏暖人文、ai 池深调快讯，每套配色+版式（classic左竖条/frame描边框/split分栏/arc圆弧/watermark水印）都不同。调用时**不要传 `--theme`**，让它按日期自动换；只有用户明确指定某套时才用 `--theme`。绿只作文字/竖条/角标点缀，禁止整块纯品牌绿底；每行文字≤10字，脚本自动缩放保证放得下。**🔴 logo 强制每套必放、统一右下角、不可关闭**（用户 2026-12-15 要求）：15 套全带圆圭标，深底染浅、浅底原色、放大 54px，`--no-logo` 已废弃无效。
@@ -124,17 +120,18 @@ C:/Users/Administrator/.workbuddy/binaries/python/versions/3.13.12/python.exe C:
 ### Step 6 · 回报
 每篇输出：标题、字数、media_id、后台路径（mp.weixin.qq.com → 内容管理 → 草稿箱）。提示用户人工审排版与内容后再点发布。某一项失败要记录原因并继续其他项，不要整体中断。
 
-## 四、《AI日报》贴图链路
+## 四、《今日商业观察》贴图链路（服务号每天一组，6 张）
 
 ```bash
-# 1. 搜当日海外 AI 动态 6 条（避开时政/军事/争议人物；素材不编造，搜不满 6 条就少发并如实说明）
+# 1. 搜最近 1-3 天商业新闻 6 条（公司/品牌动作、行业与平台规则、跟生意相关的政策与数据；
+#    避开时政/军事/争议人物；素材不编造，搜不满 6 条就少发并如实说明）
 #    按 references/daily-news-template.json 字段写 C:/Users/Administrator/AppData/Local/Temp/daily_news.json
 #    字段：topic/title[2]/sub[2]/main_label/main_big/main_title/main_desc[2]/
 #          s1_label/s1_big/s1_desc/s2_label/s2_big/s2_desc/tags[3]/quote[2]，一个都不能少
-# 2. 生成 6 张竖版贴图（1080×1920，圆圭绿主色+logo，一浅一深交替）
-C:/Users/Administrator/.workbuddy/binaries/python/versions/3.13.12/python.exe C:/Users/Administrator/.workbuddy/skills/yuangui-wechat__skillhub/scripts/make_ai_daily.py --data C:/Users/Administrator/AppData/Local/Temp/daily_news.json --out C:/Users/Administrator/AppData/Local/Temp/AI日报-YYYY-MM-DD --date YYYY.MM.DD
+# 2. 生成 6 张竖版贴图（1080×1920，圆圭绿主色+logo，一浅一深交替，顶部品牌「圆圭咨询·今日商业观察」）
+C:/Users/Administrator/.workbuddy/binaries/python/versions/3.13.12/python.exe C:/Users/Administrator/.workbuddy/skills/yuangui-wechat__skillhub/scripts/make_ai_daily.py --data C:/Users/Administrator/AppData/Local/Temp/daily_news.json --out C:/Users/Administrator/AppData/Local/Temp/今日商业观察-YYYY-MM-DD --date YYYY.MM.DD
 # 3. 推草稿箱（不加 --publish；--images 必须 Windows 真实路径）
-C:/Users/Administrator/.workbuddy/binaries/python/versions/3.13.12/python.exe C:/Users/Administrator/.workbuddy/skills/yuangui-wechat__skillhub/scripts/push_newspic.py --env C:/Users/Administrator/.workbuddy/wechat-oa-service.env --images "C:/Users/Administrator/AppData/Local/Temp/AI日报-YYYY-MM-DD/*.png" --title "AI日报 · YYYY.MM.DD" --content "今日 6 条海外 AI 动态（公开报道整理）。"
+C:/Users/Administrator/.workbuddy/binaries/python/versions/3.13.12/python.exe C:/Users/Administrator/.workbuddy/skills/yuangui-wechat__skillhub/scripts/push_newspic.py --env C:/Users/Administrator/.workbuddy/wechat-oa-service.env --images "C:/Users/Administrator/AppData/Local/Temp/今日商业观察-YYYY-MM-DD/*.png" --title "今日商业观察 · YYYY.MM.DD" --content "今日 6 条商业观察（公开报道整理）。"
 ```
 
 **技术要点**：
@@ -165,7 +162,7 @@ C:/Users/Administrator/.workbuddy/binaries/python/versions/3.13.12/python.exe C:
 
 ## 七、双号防串
 
-默认 A 篇 / 贴图推服务号「圆圭咨询」（`wechat-oa-service.env`），B 篇推订阅号「朱宝为学日益」（`wechat-oa.env`）。**多账号调用必须显式传 `--env`**，否则图会推错号。不同号的草稿箱、素材库、已发表列表相互独立。
+**文章只推订阅号「朱宝为学日益」（`wechat-oa.env`）；服务号「圆圭咨询」（`wechat-oa-service.env`）只推《今日商业观察》贴图（newspic），不发文章。** 多账号调用必须显式传 `--env`，否则推错号。不同号的草稿箱、素材库、已发表列表相互独立。
 
 ## 八、关于自动群发（查实规则，但不建议开）
 

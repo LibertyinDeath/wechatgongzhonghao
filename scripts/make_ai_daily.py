@@ -1,9 +1,9 @@
 import os
 #!/usr/bin/env python3
-"""圆圭 Ai 日报 · 每日 6 张竖版贴图生成器
+"""圆圭 今日商业观察 · 每日 6 张竖版贴图生成器
 用法:
   python3 make_ai_daily.py --out /path/to/dir [--date 2026.11.11] [--data news.json]
-不传 --data 时用脚本内置的 TODAY（2026-11-11 海外 AI 日报，6 条）。
+不传 --data 时用脚本内置的 TODAY 示例数据（仅版式样例，正式发布必须传 --data）。
 配色：圆圭主色绿 #006669 深版 #0A3D40 + 米白 #F5F1E8，橘红/黄绿少量点睛。
 """
 import argparse, json, os
@@ -137,8 +137,8 @@ def draw_card(d, idx, item, dark, date):
     # 顶栏：logo 圆标 + 品牌名 + 英文栏目标
     mark = logo_mark(58, logo_tint)
     img.paste(mark, (M, 72), mark)
-    d.text((M + 76, 80), "圆圭咨询·Ai日报", font=font(34, True), fill=fg)
-    eng = "AN AI DAILY REPORT · 2026"
+    d.text((M + 76, 80), "圆圭咨询·今日商业观察", font=font(34, True), fill=fg)
+    eng = "BUSINESS WATCH DAILY · 2026"
     d.text((W - M - d.textlength(eng, font=font(24)), 90), eng, font=font(24), fill=sub)
     d.line([(M, 152), (W - M, 152)], fill=line, width=2)
 
@@ -200,7 +200,7 @@ def main():
     paths = []
     for i, item in enumerate(data, 1):
         img = draw_card(None, i, item, dark=(i % 2 == 0), date=args.date)
-        p = os.path.join(args.out, f"圆圭Ai日报-{args.date.replace('.', '')}-{i:02d}.png")
+        p = os.path.join(args.out, f"圆圭今日商业观察-{args.date.replace('.', '')}-{i:02d}.png")
         img.save(p)
         paths.append(p)
         print("[OK]", p)
