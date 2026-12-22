@@ -56,7 +56,7 @@ def main():
 
     env = load_env(args.env)
     appid, secret = env["WECHAT_APPID"], env["WECHAT_SECRET"]
-    author = args.author or env.get("WECHAT_AUTHOR", "圆圭咨询")
+    author = args.author or env.get("WECHAT_AUTHOR", "朱宝")   # 订阅号文章作者默认朱宝（不是服务号名，2026-12-22 定）
 
     # 标题字节校验（微信上限 64 字节）
     title_bytes = len(args.title.encode("utf-8"))

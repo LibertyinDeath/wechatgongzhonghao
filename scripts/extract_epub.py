@@ -56,12 +56,13 @@ SOFT_HINT = ["政策", "法规", "五年计划", "九五计划", "十五计划",
 # 书库分两块：主库（原 8 本，索引 0-7 保持不变，老台账进度不丢）+ 故事库（story/ 子目录，索引 8-10）
 # 🔴 排序必须稳定：主库在前、故事库在后，各自 sorted，保证老台账 (book_index, chunk_index) 全部有效。
 STORY_SUBDIR = "story"
+NEW_SUBDIR = "new"   # 新入库 md 素材目录（2026-12-22）
 
 # 分类（索引以 books() 返回顺序为准）：
 #   营销=客户/成交/销售/定价；其他=心性/关系/团队/修己；故事=人物史/哲学课/国学典故
 MARKETING_BOOKS = [2, 4, 7]
 OTHER_BOOKS = [0, 1, 3, 5, 6]
-STORY_BOOKS = [8, 9, 10]         # 故事库三本（见下 MANUAL_EXCLUDE）
+STORY_BOOKS = [8, 9, 10, 11, 13, 15, 17]   # 故事库三本 + 新入库故事/国学/哲学/历史（11/13/15/17）
 
 # 🔴 多讲故事（用户 2026-12-15 定调"只有故事最打动人，以后多讲故事"）：
 #    每 4 篇里 2 篇故事 + 1 篇营销 + 1 篇心性，故事占比从 0 提到 50%。
@@ -71,7 +72,8 @@ RHYTHM = ["story", "marketing", "story", "other"]
 #    《激荡与寻找》讲中国四十年产业史，改革开放/领导人/党政机构密集，
 #    命中敏感词表一大片，按块过滤也不保险。按「时政一条都不放」原则整本排除自动轮转，
 #    仅作人工素材：需要时用户点名，人工挑干净的人物故事再转述改写。
-MANUAL_EXCLUDE = [9]
+MANUAL_EXCLUDE = [9, 12, 14, 16]   # 9=激荡一部；12=毛选思维实战；14=激荡二部；16=看懂城市与宏观——时政/党史/宏观政策风险，仅人工
+# 新书索引：11 刘德柱国学 / 12 毛选 / 13 阿星讲国学 / 14 激荡二部 / 15 王德峰哲学 / 16 看懂城市宏观 / 17 纪不住讲历史
 MANUAL_ONLY = MANUAL_EXCLUDE  # 兼容旧引用
 
 def clean(chunk):
@@ -81,9 +83,19 @@ def books():
     # 🔴 主库 8 本在前（索引 0-7 不变，老台账全有效），故事库 story/ 接在后面（索引 8-10）
     main = sorted(glob.glob(os.path.join(BOOK_DIR, "*.epub")))
     story = sorted(glob.glob(os.path.join(BOOK_DIR, STORY_SUBDIR, "*.epub")))
-    return main + story
+    new = sorted(glob.glob(os.path.join(BOOK_DIR, NEW_SUBDIR, "*.md")))
+    return main + story + new
 
 def extract(path):
+    if path.lower().endswith(".md"):
+        t = open(path, encoding="utf-8", errors="ignore").read()
+        # 剥掉「整理说明」前言与「整理自抖音/B站…」来源交代（撞铁律 3）
+        t = re.sub(r"^##\s*整理说明.*?(?=^#{1,2}\s)", " ", t, flags=re.S | re.M)
+        t = re.sub(r"^>.*整理自.*$", "", t, flags=re.M)
+        # 去 markdown 标题/引用标记，保留文字
+        t = re.sub(r"^#{1,6}\s*", "", t, flags=re.M)
+        t = re.sub(r"^>\s*", "", t, flags=re.M)
+        return re.sub(r"\s+", " ", t).strip()
     z = zipfile.ZipFile(path)
     parts = []
     for n in sorted(x for x in z.namelist() if x.endswith((".html", ".xhtml", ".htm"))):
