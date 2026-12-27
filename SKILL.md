@@ -1,7 +1,7 @@
 ---
 name: wechat-auto-publish
 slug: yuangui-wechat
-version: 1.2.14
+version: 1.2.15
 displayName: 圆圭 · 公众号自动更新
 summary: 公众号自动化｜订阅号图文（书库故事）+ 服务号攻心营销金句贴图：选题、起标题、套圆圭绿版式、生成封面、推草稿箱全链路
 description: 公众号内容自动化生产与推送。订阅号每天 1 篇图文（书库故事：选题→起标题→写正文→套圆圭绿版式→封面→推草稿箱）；服务号每天 1 组 6 张《攻心营销 · 每日一句》金句贴图（1080×1440，行楷栏目+5 行金句大字）。文章只发订阅号，服务号只发贴图。全部内容只进草稿箱，发布按钮永远由人工在后台点击。当用户要求发公众号、更新公众号、公众号产文、推送草稿箱、每日一篇公众号文章、攻心营销金句贴图、把这段话做成贴图时使用。
@@ -13,7 +13,8 @@ license: MIT
 
 两个产出：**订阅号每天 1 篇图文**（B 篇·书库故事）和**服务号每天 1 组 6 张竖版《攻心营销 · 每日一句》金句贴图**。**文章只在订阅号，服务号只发贴图**。全部只进草稿箱。
 
-> 🔴 本版（1.2.14，2026-12-27）：顶栏布局定稿——左日期、中「攻心营销」、右上「logo + 圆圭咨询」；新增硬规则「logo 与圆圭咨询是一体，永远成组出现、一起移动」。
+> 🔴 本版（1.2.15，2026-12-27）：贴图底部中间加「第NNN期」（`--issue` 参数），推送标题改为「攻心营销 · 每日一句 · 第NNN期 · YYYY.MM.DD」；顶栏三组同中线对齐；「圆圭咨询」改仿宋 26、日期 26、logo 48。
+> 上一版（1.2.14，2026-12-27）：顶栏布局定稿——左日期、中「攻心营销」、右上「logo + 圆圭咨询」；新增硬规则「logo 与圆圭咨询是一体，永远成组出现、一起移动」。
 > 上一版（1.2.13，2026-12-27）：服务号贴图从《今日商业观察》（6 条商业新闻，阅读量低）改为《攻心营销 · 每日一句》——每天 6 张金句卡（1080×1440，3:4；5 行金句居中大字、第 2 行黄绿高亮；行楷「攻心营销」；左上只有「圆圭咨询」+ logo、无英文；右下「——朱宝」）。新脚本 `scripts/make_gx_card.py`，行楷字体 `assets/fonts/MaShanZheng-Regular.ttf`（开源马善政楷书/行楷）。金句素材：①《攻心营销》教材 `F:/圆圭共享盘/慧声知识库/投喂/大吴/其他资料/朱宝老师攻心营销.txt`（+《全书大纲与章节摘要.txt》）；② 桌面 `C:/Users/Administrator/Desktop/转书合集-20261227/` 11 本（尤其 09 财富风云录、10 一秒智慧、11 幸福花开）；③ 主书库《刘克亚营销体系精华》《贝琳达销售逻辑课》等营销相关。新增 `references/素材库-转书合集.md`。第 001 期已推服务号草稿箱 media_id `6iM1FqntZYu35MV2vAFsWpDsBEUOvyXTyVZiM-YGbWEMRgHElLzX7xUXgrY5OtUX`。
 > 上一版（1.2.12，2026-12-22）：①素材库新增目录 `C:/Users/Administrator/Books/new/`（7 本新 md：刘德柱国学/毛选思维/阿星讲国学/激荡二部/王德峰哲学/看懂城市宏观/纪不住讲历史），索引 11-17，老台账 0-10 不变；其中毛选思维(12)、激荡二部(14)、看懂城市宏观(16) 时政/党史/宏观政策风险，仅人工不自动轮转；extract_epub.py 已支持 md。②`push_draft.py` 默认作者从「圆圭咨询」改为「朱宝」——不传 --author 时订阅号文章曾错写成服务号名（2026-12-22 踩坑）。③节气/节日稿（如冬至）可用「阴阳转换、否极泰来」作正能量内核，古文题眼可从入库素材取确凿原典（如老子「万物负阴而抱阳，冲气以为和」）。
 > 上一版（1.2.11，2026-12-21）：修正「标题正文一致」的范围——**绿框横幅里的古文大标题（h1 + 出处）是固定题眼，不能塞进标题钩词**；标题钩词只落在摘要、正文第一段、各 PART 小结、结尾金句四处。新增「换标题闭环流程」（给候选→用户拍板→一次脚本批量改四处钩词→机检→重推→删旧草稿），以及标题要「真实具体」——把虚指「那件事」换成正文里真实存在的具体锚点（如三十万货款、那场谈判、那句如果当初）。改动依据：用户 2026-12-21「标题不够真实具体」「开头那个古文不对，你把标题放进去了」。
@@ -140,7 +141,7 @@ C:/Users/Administrator/.workbuddy/binaries/python/versions/3.13.12/python.exe C:
 
 ## 四、《攻心营销 · 每日一句》金句贴图链路（服务号每天一组，6 张）
 
-**栏目形态（2026-12-27 定稿）**：每期 6 张，**1080×1440（3:4，公众号图片消息最佳）**。每张：顶部左日期、中「攻心营销」行楷、右 **logo + 「圆圭咨询」**（无英文）；中间 5 行金句居中大字（第 2 行黄绿高亮）；底部左页码 `01 / 06`、右「——朱宝」。
+**栏目形态（2026-12-27 定稿）**：每期 6 张，**1080×1440（3:4，公众号图片消息最佳）**。每张：顶部左日期、中「攻心营销」行楷、右 **logo + 「圆圭咨询」**（无英文）；中间 5 行金句居中大字（第 2 行黄绿高亮）；底部左页码 `01 / 06`、中「第NNN期」（宋体）、右「——朱宝」。
 
 🔴 **logo 与「圆圭咨询」是一体（2026-12-27 用户强调）**：两者永远成组出现、一起移动、一起对齐，禁止只挪其中一个；改顶栏位置时必须把「logo + 圆圭咨询」当整体计算，日期单独放在另一侧。
 
@@ -151,10 +152,10 @@ C:/Users/Administrator/.workbuddy/binaries/python/versions/3.13.12/python.exe C:
 # 1. 写 6 个 lines 文件（每张 5 行、一行一句）：C:/Users/Administrator/AppData/Local/Temp/gx1.txt ... gx6.txt
 # 2. 生成 6 张金句卡（1080×1440；用 default 环境的 python，有 PIL）
 for i in 1 2 3 4 5 6; do
-  C:/Users/Administrator/.workbuddy/binaries/python/envs/default/Scripts/python.exe -X utf8 C:/Users/Administrator/.workbuddy/skills/yuangui-wechat__skillhub/scripts/make_gx_card.py --lines C:/Users/Administrator/AppData/Local/Temp/gx$i.txt --out C:/Users/Administrator/AppData/Local/Temp/攻心营销金句-YYYY-MM-DD/0$i.png --date YYYY.MM.DD --page "0$i / 06" --highlight 2
+  C:/Users/Administrator/.workbuddy/binaries/python/envs/default/Scripts/python.exe -X utf8 C:/Users/Administrator/.workbuddy/skills/yuangui-wechat__skillhub/scripts/make_gx_card.py --lines C:/Users/Administrator/AppData/Local/Temp/gx$i.txt --out C:/Users/Administrator/AppData/Local/Temp/攻心营销金句-YYYY-MM-DD/0$i.png --date YYYY.MM.DD --page "0$i / 06" --highlight 2 --issue "第NNN期"
 done
 # 3. 推服务号草稿箱（不加 --publish；--images 用 Windows 真实路径）
-C:/Users/Administrator/.workbuddy/binaries/python/versions/3.13.12/python.exe C:/Users/Administrator/.workbuddy/skills/yuangui-wechat__skillhub/scripts/push_newspic.py --env C:/Users/Administrator/.workbuddy/wechat-oa-service.env --images "C:/Users/Administrator/AppData/Local/Temp/攻心营销金句-YYYY-MM-DD/0*.png" --title "攻心营销 · 每日一句 · YYYY.MM.DD" --content "攻心营销 · 每日一句｜6 句写给做生意的人。"
+C:/Users/Administrator/.workbuddy/binaries/python/versions/3.13.12/python.exe C:/Users/Administrator/.workbuddy/skills/yuangui-wechat__skillhub/scripts/push_newspic.py --env C:/Users/Administrator/.workbuddy/wechat-oa-service.env --images "C:/Users/Administrator/AppData/Local/Temp/攻心营销金句-YYYY-MM-DD/0*.png" --title "攻心营销 · 每日一句 · 第NNN期 · YYYY.MM.DD" --content "攻心营销 · 每日一句｜第NNN期（YYYY.MM.DD）：6 句写给做生意的人。"
 ```
 
 **技术要点**：

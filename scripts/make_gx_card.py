@@ -113,6 +113,7 @@ def main():
     ap.add_argument("--highlight", type=int, default=2)
     ap.add_argument("--label", default="攻心营销")
     ap.add_argument("--sign", default="——朱宝")
+    ap.add_argument("--issue", default="")
     args = ap.parse_args()
 
     lines = [l.strip() for l in open(args.lines, encoding="utf-8") if l.strip() and not l.strip().startswith("#")]
@@ -127,24 +128,25 @@ def main():
 
     # 顶部（logo 与「圆圭咨询」是一体，必须一起移动、一起出现）
     cy = 74 + 28  # 顶栏中线
-    f_brand = sans(27, True)
+    f_brand = ImageFont.truetype(r"C:\Windows\Fonts\simfang.ttf", 26)  # 圆圭咨询用仿宋（用户 2026-12-27 定）
     brand = "圆圭咨询"
     bw = tw(d, brand, f_brand)
-    lm = logo_mark(56)
-    gap = 10
+    logo_sz = 48
+    lm = logo_mark(logo_sz)
+    gap = 8
     right = W - M + 36  # 右上角对齐线
     # 圆圭咨询右对齐在 right，logo 紧贴在它左侧（整体作为一个组合）
     d.text((right, cy), brand, font=f_brand, fill=DEEP, anchor="rm")
     if lm:
-        img.paste(lm, (int(right - bw - gap - lm.size[0]), 74), lm)
+        img.paste(lm, (int(right - bw - gap - lm.size[0]), cy - lm.size[1] // 2), lm)
 
     f_xing = xing(56)
     lab = args.label
     lw = tw(d, lab, f_xing)
-    d.text(((W - lw) // 2, 86), lab, font=f_xing, fill=DEEP)
+    d.text((W // 2, cy - 2), lab, font=f_xing, fill=DEEP, anchor="mm")  # 与左右两侧（日期 / logo+圆圭咨询）同一水平中线
     # 日期换到左上角
     if args.date:
-        f_d = sans(22)
+        f_d = sans(26)
         d.text((M, cy), args.date, font=f_d, fill=MUTED, anchor="lm")
 
     d.line([(M, 183), (W - M, 183)], fill=LINE, width=2)
@@ -191,6 +193,9 @@ def main():
 
     fx2 = xing(46)
     d.text((W - M, 1294), args.sign, font=fx2, fill=DEEP, anchor="rm")
+    if args.issue:
+        f_iss = serif(30, "Bold")
+        d.text((W // 2, 1294), args.issue, font=f_iss, fill=DEEP, anchor="mm")
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     img.save(args.out)
