@@ -125,26 +125,30 @@ def main():
     d.ellipse([W - 330, 940, W + 250, 1520], outline=(235, 225, 205), width=3)
     d.ellipse([-260, 840, 260, 1360], outline=(238, 229, 209), width=3)
 
-    # 顶部
-    lm = logo_mark(56)
-    x = M
-    cy = 94 + 28  # logo 的垂直中心
-    if lm:
-        img.paste(lm, (x, 94), lm)
-        x += 72
+    # 顶部（logo 与「圆圭咨询」是一体，必须一起移动、一起出现）
+    cy = 74 + 28  # 顶栏中线
     f_brand = sans(27, True)
-    d.text((x, cy), "圆圭咨询", font=f_brand, fill=DEEP, anchor="lm")
+    brand = "圆圭咨询"
+    bw = tw(d, brand, f_brand)
+    lm = logo_mark(56)
+    gap = 10
+    right = W - M + 36  # 右上角对齐线
+    # 圆圭咨询右对齐在 right，logo 紧贴在它左侧（整体作为一个组合）
+    d.text((right, cy), brand, font=f_brand, fill=DEEP, anchor="rm")
+    if lm:
+        img.paste(lm, (int(right - bw - gap - lm.size[0]), 74), lm)
 
     f_xing = xing(56)
     lab = args.label
     lw = tw(d, lab, f_xing)
     d.text(((W - lw) // 2, 86), lab, font=f_xing, fill=DEEP)
+    # 日期换到左上角
     if args.date:
         f_d = sans(22)
-        d.text((W - M, cy), args.date, font=f_d, fill=MUTED, anchor="rm")
+        d.text((M, cy), args.date, font=f_d, fill=MUTED, anchor="lm")
 
-    d.line([(M, 208), (W - M, 208)], fill=LINE, width=2)
-    d.line([(M, 208), (M + 84, 208)], fill=TEAL, width=4)
+    d.line([(M, 183), (W - M, 183)], fill=LINE, width=2)
+    d.line([(M, 183), (M + 84, 183)], fill=TEAL, width=4)
 
     # 大引号装饰
     qf = serif(190, "ExtraLight")
@@ -183,10 +187,10 @@ def main():
     # 底部
     d.line([(M, 1238), (W - M, 1238)], fill=LINE, width=2)
     if args.page:
-        d.text((M, 1278), args.page, font=sans(26), fill=MUTED)
+        d.text((M, 1294), args.page, font=sans(26), fill=MUTED, anchor="lm")
 
     fx2 = xing(46)
-    d.text((W - M, 1274), args.sign, font=fx2, fill=DEEP, anchor="rm")
+    d.text((W - M, 1294), args.sign, font=fx2, fill=DEEP, anchor="rm")
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     img.save(args.out)
