@@ -150,9 +150,7 @@ def main():
     d.line([(M, 183), (W - M, 183)], fill=LINE, width=2)
     d.line([(M, 183), (M + 84, 183)], fill=TEAL, width=4)
 
-    # 大引号装饰
-    qf = serif(190, "ExtraLight")
-    d.text((M - 30, 218), "“", font=qf, fill=(226, 215, 192))
+    # 不加大引号装饰（用户 2026-12-27 要求去掉）
 
     # 正文：5 行居中，自动定字号
     max_w = W - 2 * M - 12
@@ -170,7 +168,7 @@ def main():
             raise SystemExit("[FAIL] 文字放不下，请减少字数")
 
     total_h = block_h
-    y = area_top + (area_bot - area_top - total_h) // 2
+    y = area_top + (area_bot - area_top - total_h) // 2 - 30  # 正文整体上移 30px（用户 2026-12-27 定）
     for i, s in enumerate(lines):
         f = serif(size, "Bold")
         w = tw(d, s, f)
@@ -186,14 +184,13 @@ def main():
 
     # 底部
     d.line([(M, 1238), (W - M, 1238)], fill=LINE, width=2)
-    if args.page:
-        d.text((M, 1294), args.page, font=sans(26), fill=MUTED, anchor="lm")
+    # 页码 01/06 不再显示（用户 2026-12-27 要求去掉）；--page 参数保留仅为兼容
 
     fx2 = xing(46)
     d.text((W - M, 1294), args.sign, font=fx2, fill=DEEP, anchor="rm")
     if args.issue:
-        f_iss = serif(30, "Bold")
-        d.text((W // 2, 1294), args.issue, font=f_iss, fill=DEEP, anchor="mm")
+        f_iss = ImageFont.truetype(r"C:\Windows\Fonts\simfang.ttf", 32)  # 期号用仿宋，放左下角
+        d.text((M, 1294), args.issue, font=f_iss, fill=DEEP, anchor="lm")
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     img.save(args.out)

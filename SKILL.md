@@ -1,7 +1,7 @@
 ---
 name: wechat-auto-publish
 slug: yuangui-wechat
-version: 1.2.16
+version: 1.2.17
 displayName: 圆圭 · 公众号自动更新
 summary: 公众号自动化｜订阅号图文（书库故事）+ 服务号攻心营销金句贴图：选题、起标题、套圆圭绿版式、生成封面、推草稿箱全链路
 description: 公众号内容自动化生产与推送。订阅号每天 1 篇图文（书库故事：选题→起标题→写正文→套圆圭绿版式→封面→推草稿箱）；服务号每天 1 组 6 张《攻心营销 · 每日一句》金句贴图（1080×1440，行楷栏目+5 行金句大字）。文章只发订阅号，服务号只发贴图。全部内容只进草稿箱，发布按钮永远由人工在后台点击。当用户要求发公众号、更新公众号、公众号产文、推送草稿箱、每日一篇公众号文章、攻心营销金句贴图、把这段话做成贴图时使用。
@@ -13,7 +13,8 @@ license: MIT
 
 两个产出：**订阅号每天 1 篇图文**（B 篇·书库故事）和**服务号每天 1 组 6 张竖版《攻心营销 · 每日一句》金句贴图**。**文章只在订阅号，服务号只发贴图**。全部只进草稿箱。
 
-> 🔴 本版（1.2.16，2026-12-27）：贴图底色去掉左右下角两条半圆装饰线（干净底）；推送说明文案改为「6 句写给想学习营销智慧的你」。
+> 🔴 本版（1.2.17，2026-12-27）：贴图最终定稿——去掉页码 `01 / 06`、期号「第NNN期」移到左下角（仿宋 32）；去掉正文大引号装饰；正文整体上移 30px；顶栏日期 26 / 圆圭咨询仿宋 26 / logo 48、三组同一水平中线；推送标题「攻心营销 · 每日一句 · 第NNN期 · YYYY.MM.DD」、说明「6 句写给想学习营销智慧的你」。
+> 上一版（1.2.16，2026-12-27）：贴图底色去掉左右下角两条半圆装饰线（干净底）；推送说明文案改为「6 句写给想学习营销智慧的你」。
 > 上一版（1.2.15，2026-12-27）：贴图底部中间加「第NNN期」（`--issue` 参数），推送标题改为「攻心营销 · 每日一句 · 第NNN期 · YYYY.MM.DD」；顶栏三组同中线对齐；「圆圭咨询」改仿宋 26、日期 26、logo 48。
 > 上一版（1.2.14，2026-12-27）：顶栏布局定稿——左日期、中「攻心营销」、右上「logo + 圆圭咨询」；新增硬规则「logo 与圆圭咨询是一体，永远成组出现、一起移动」。
 > 上一版（1.2.13，2026-12-27）：服务号贴图从《今日商业观察》（6 条商业新闻，阅读量低）改为《攻心营销 · 每日一句》——每天 6 张金句卡（1080×1440，3:4；5 行金句居中大字、第 2 行黄绿高亮；行楷「攻心营销」；左上只有「圆圭咨询」+ logo、无英文；右下「——朱宝」）。新脚本 `scripts/make_gx_card.py`，行楷字体 `assets/fonts/MaShanZheng-Regular.ttf`（开源马善政楷书/行楷）。金句素材：①《攻心营销》教材 `F:/圆圭共享盘/慧声知识库/投喂/大吴/其他资料/朱宝老师攻心营销.txt`（+《全书大纲与章节摘要.txt》）；② 桌面 `C:/Users/Administrator/Desktop/转书合集-20261227/` 11 本（尤其 09 财富风云录、10 一秒智慧、11 幸福花开）；③ 主书库《刘克亚营销体系精华》《贝琳达销售逻辑课》等营销相关。新增 `references/素材库-转书合集.md`。第 001 期已推服务号草稿箱 media_id `6iM1FqntZYu35MV2vAFsWpDsBEUOvyXTyVZiM-YGbWEMRgHElLzX7xUXgrY5OtUX`。
@@ -142,7 +143,7 @@ C:/Users/Administrator/.workbuddy/binaries/python/versions/3.13.12/python.exe C:
 
 ## 四、《攻心营销 · 每日一句》金句贴图链路（服务号每天一组，6 张）
 
-**栏目形态（2026-12-27 定稿）**：每期 6 张，**1080×1440（3:4，公众号图片消息最佳）**。每张：顶部左日期、中「攻心营销」行楷、右 **logo + 「圆圭咨询」**（无英文）；中间 5 行金句居中大字（第 2 行黄绿高亮）；底部左页码 `01 / 06`、中「第NNN期」（宋体）、右「——朱宝」。
+**栏目形态（2026-12-27 定稿）**：每期 6 张，**1080×1440（3:4，公众号图片消息最佳）**。每张：顶部左日期（黑体 26）、中「攻心营销」行楷（与左右同一水平中线）、右 **logo（48）+「圆圭咨询」（仿宋 26）**，无英文；中间 5 行金句居中大字（宋体，第 2 行黄绿高亮，整体偏上 30px）；底部左「第NNN期」（仿宋 32）、右「——朱宝」行楷，**不显示页码**（`--page` 仅兼容保留）。底色：暖纸渐变，**不加左右下角半圆装饰线、不加大引号**。
 
 🔴 **logo 与「圆圭咨询」是一体（2026-12-27 用户强调）**：两者永远成组出现、一起移动、一起对齐，禁止只挪其中一个；改顶栏位置时必须把「logo + 圆圭咨询」当整体计算，日期单独放在另一侧。
 
@@ -153,7 +154,7 @@ C:/Users/Administrator/.workbuddy/binaries/python/versions/3.13.12/python.exe C:
 # 1. 写 6 个 lines 文件（每张 5 行、一行一句）：C:/Users/Administrator/AppData/Local/Temp/gx1.txt ... gx6.txt
 # 2. 生成 6 张金句卡（1080×1440；用 default 环境的 python，有 PIL）
 for i in 1 2 3 4 5 6; do
-  C:/Users/Administrator/.workbuddy/binaries/python/envs/default/Scripts/python.exe -X utf8 C:/Users/Administrator/.workbuddy/skills/yuangui-wechat__skillhub/scripts/make_gx_card.py --lines C:/Users/Administrator/AppData/Local/Temp/gx$i.txt --out C:/Users/Administrator/AppData/Local/Temp/攻心营销金句-YYYY-MM-DD/0$i.png --date YYYY.MM.DD --page "0$i / 06" --highlight 2 --issue "第NNN期"
+  C:/Users/Administrator/.workbuddy/binaries/python/envs/default/Scripts/python.exe -X utf8 C:/Users/Administrator/.workbuddy/skills/yuangui-wechat__skillhub/scripts/make_gx_card.py --lines C:/Users/Administrator/AppData/Local/Temp/gx$i.txt --out C:/Users/Administrator/AppData/Local/Temp/攻心营销金句-YYYY-MM-DD/0$i.png --date YYYY.MM.DD --highlight 2 --issue "第NNN期"   # --page 可不传（已不显示页码）
 done
 # 3. 推服务号草稿箱（不加 --publish；--images 用 Windows 真实路径）
 C:/Users/Administrator/.workbuddy/binaries/python/versions/3.13.12/python.exe C:/Users/Administrator/.workbuddy/skills/yuangui-wechat__skillhub/scripts/push_newspic.py --env C:/Users/Administrator/.workbuddy/wechat-oa-service.env --images "C:/Users/Administrator/AppData/Local/Temp/攻心营销金句-YYYY-MM-DD/0*.png" --title "攻心营销 · 每日一句 · 第NNN期 · YYYY.MM.DD" --content "攻心营销 · 每日一句｜第NNN期（YYYY.MM.DD）：6 句写给想学习营销智慧的你。"
