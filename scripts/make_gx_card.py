@@ -122,9 +122,7 @@ def main():
     img = gradient()
     d = ImageDraw.Draw(img)
 
-    # 背景淡装饰
-    d.ellipse([W - 330, 940, W + 250, 1520], outline=(235, 225, 205), width=3)
-    d.ellipse([-260, 840, 260, 1360], outline=(238, 229, 209), width=3)
+    # 背景不做半圆线条装饰（用户 2026-12-27 要求去掉左右下角半圆线）
 
     # 顶部（logo 与「圆圭咨询」是一体，必须一起移动、一起出现）
     cy = 74 + 28  # 顶栏中线
