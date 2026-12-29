@@ -32,7 +32,7 @@
 | 主色（标题/边框/强调） | `#006669` |
 | 辅色（浅青） | `#83B4B6` / `#65A1A3` / `#B9D6D5` |
 | 金句卡底色 | `#F0F7F7` |
-| 正文 | `#333`，行高 1.8，19px（2026-12-29 加大两号：原 15px，全文字号一并 +4px，以 `assets/定稿样稿-圆圭绿B篇.html` 为准） |
+| 正文 | `#333`，行高 1.8，18px（2026-12-29 定稿：原 15px → 先加到 19px 后回调到 18px，全文字号一并 +3px，以 `assets/定稿样稿-圆圭绿B篇.html` 为准） |
 | 封面 | 900×383，主色底 + 白/浅青大字 |
 
 ## 二·五、引导关注框（必带，放在文末二维码之前）
@@ -45,10 +45,10 @@
 
 ```html
 <section style="background:linear-gradient(135deg,#006669,#0BA598);border-radius:16px;padding:24px 22px;margin:30px 0;text-align:center;">
-  <p style="color:rgba(255,255,255,0.75);font-size:11px;letter-spacing:4px;margin:0 0 12px;">ZHU BAO · WEI XUE RI YI</p>
-  <p style="color:#ffffff;font-size:18px;font-weight:bold;margin:0 0 10px;">点击上方蓝字「朱宝为学日益」关注</p>
-  <p style="color:rgba(255,255,255,0.9);font-size:13px;line-height:1.8;margin:0 0 16px;">每天一篇：把书里的道理，讲成你能用的故事</p>
-  <p style="margin:0;"><span style="background:rgba(255,255,255,0.22);padding:4px 16px;border-radius:20px;font-size:12px;color:#fff;">关注我·一起进步</span></p>
+  <p style="color:rgba(255,255,255,0.75);font-size:14px;letter-spacing:4px;margin:0 0 12px;">ZHU BAO · WEI XUE RI YI</p>
+  <p style="color:#ffffff;font-size:21px;font-weight:bold;margin:0 0 10px;">点击上方蓝字「朱宝为学日益」关注</p>
+  <p style="color:rgba(255,255,255,0.9);font-size:16px;line-height:1.8;margin:0 0 16px;">每天一篇：把书里的道理，讲成你能用的故事</p>
+  <p style="margin:0;"><span style="background:rgba(255,255,255,0.22);padding:4px 16px;border-radius:20px;font-size:15px;color:#fff;">朱宝的进阶之路·关注一起进步</span></p>
 </section>
 ```
 
@@ -76,7 +76,7 @@
 - 🔴 **位置**：正文最前面那个**渐变绿框横幅里的 `<h1>` 内页大标题**——不是正文第一句，也不是公众号消息标题。
 - **公众号消息标题（push 的 title 字段）不变**，仍按全民标题铁律起（如《90%的人，都在黑暗中射箭》），负责打开率与搜一搜。
 - **正文第一句保持炸场原句**（书库篇＝「没有明确定义目标客户——90% 的企业如此，等于黑暗中射箭。」），**不得改成古文、不得删除**。
-- 绿框内排版：白字 21px 引文 + 下一行浅白 12px 出处；英文小标、栏目徽章、日期照旧。
+- 绿框内排版：白字 24px 引文 + 下一行浅白 15px 出处；英文小标、栏目徽章、日期照旧（均见 B 篇样稿）。
 - **来源**：从「**师说**」技能取原典原文——技能库 `shishuo-mentor/references/` 目录，事业类优先 `06-场景·事业方向.md`，人际类 `09-场景·人际观察.md`。**必须带出处，禁止凭记忆现编库外原文**。
 - **选句原则**：与文章主题语义对上；用在开头定场，不解释、不白话翻译，后面靠身份条与观点自然承接。
 - 现成备选（均为技能库原典）：
@@ -97,7 +97,7 @@
 
 ```html
 <section style="border-top:2px solid #006669;margin:30px 0 18px 0;"></section>
-<p style="color:#006669;font-size:16px;font-weight:bold;line-height:1.8;margin:0 0 12px 0;text-align:center;">关注我·一起进步</p>
+<p style="color:#006669;font-size:19px;font-weight:bold;line-height:1.8;margin:0 0 12px 0;text-align:center;">朱宝的进阶之路·关注一起进步</p>
 <section style="text-align:center;margin:0 0 10px 0;">
 <!-- 你的二维码图片 img 标签放这里 -->
 </section>
