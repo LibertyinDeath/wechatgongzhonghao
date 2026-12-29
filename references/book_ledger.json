@@ -1,9 +1,9 @@
 {
   "cursor": {
-    "book": 1,
+    "book": 3,
     "chunk": 0
   },
-  "rhythm_pos": 0,
+  "rhythm_pos": 2,
   "used": [
     "0:0",
     "0:1",
@@ -67,7 +67,9 @@
     "8:6",
     "2:14",
     "8:8",
-    "0:18"
+    "0:18",
+    "8:9",
+    "2:15"
   ],
   "note": "取材台账：记录 (book_index, chunk_index)，防止重复取材。cursor.book 为轮转起点，chunk 恒为 0。"
 }
